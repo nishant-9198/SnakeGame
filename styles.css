@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap');
+
+:root {
+    --bg-one: #03111d;
+    --bg-two: #0c2e3d;
+    --panel: rgba(255, 255, 255, 0.08);
+    --stroke: rgba(255, 255, 255, 0.25);
+    --accent: #0fd976;
+    --accent-dark: #0aa354;
+    --text: #f2f5f7;
+    --muted: #93a6b5;
+    font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, var(--bg-two), var(--bg-one));
+    color: var(--text);
+    background-attachment: fixed;
+}
+
+.shell {
+    width: min(520px, 94vw);
+    display: grid;
+    gap: 1rem;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    backdrop-filter: blur(12px);
+}
+
+.panel.small {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+h1 {
+    margin: 0 0 0.4rem;
+    font-weight: 600;
+}
+
+p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.status div {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}
+
+#score,
+#best {
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+
+button {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    color: #03111d;
+    background: var(--accent);
+    transition: background 180ms ease, transform 180ms ease;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:hover {
+    background: var(--accent-dark);
+}
+
+.board {
+    display: flex;
+    justify-content: center;
+}
+
+canvas {
+    width: min(420px, 90vw);
+    height: min(420px, 90vw);
+    background: #041926;
+    border: 2px solid var(--stroke);
+    border-radius: 0.75rem;
+}
+
+@media (max-width: 520px) {
+    .panel {
+        padding: 1rem;
+    }
+
+    button {
+        flex: 1;
+        text-align: center;
+    }
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Snake</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="shell">
+        <header class="panel">
+            <h1>Neon Snake</h1>
+            <p>Use arrow keys or WASD to guide the snake. Avoid the borders and do not bite your tail.</p>
+        </header>
+        <section class="status panel">
+            <div>
+                <span class="label">Score</span>
+                <span id="score">0</span>
+            </div>
+            <div>
+                <span class="label">Best</span>
+                <span id="best">0</span>
+            </div>
+            <button id="restart">Restart</button>
+        </section>
+        <section class="board panel">
+            <canvas id="game" width="420" height="420" aria-label="Snake game board" role="img"></canvas>
+        </section>
+        <footer class="panel small">
+            <p>Tip: tap the restart button or press Space to quickly try again.</p>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
